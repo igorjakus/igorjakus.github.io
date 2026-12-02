@@ -1,0 +1,85 @@
+:root {
+  --bg: #fff;
+  --fg: #1a1a1a;
+  --muted: #6b6b6b;
+  --rule: #e6e6e6;
+  --link: #1a5fb4;
+  --code-bg: #f4f4f2;
+  --accent: #3a7d44;
+  --accent-tint: #3a7d441f;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #161616;
+    --fg: #e4e4e4;
+    --muted: #9a9a9a;
+    --rule: #2e2e2e;
+    --link: #78aeed;
+    --code-bg: #222;
+    --accent: #7fbf87;
+    --accent-tint: #7fbf8726;
+  }
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0 auto;
+  max-width: 720px;
+  padding: 0 16px 64px;
+  background: var(--bg);
+  color: var(--fg);
+  font: 17px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 28px 0 40px;
+}
+header .name { font-weight: 600; color: var(--fg); text-decoration: none; }
+header nav a { color: var(--muted); text-decoration: none; margin-left: 16px; font-size: 15px; }
+
+a { color: var(--link); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+h1 { font-size: 2rem; line-height: 1.25; margin: 0 0 8px; letter-spacing: -0.01em; }
+h2 { font-size: 1.35rem; margin: 2.2em 0 0.6em; }
+h3 { font-size: 1.1rem; margin: 1.8em 0 0.5em; }
+.meta { color: var(--muted); font-size: 15px; margin: 0 0 2em; }
+
+code {
+  font: 0.88em ui-monospace, SFMono-Regular, Menlo, monospace;
+  background: var(--code-bg);
+  padding: 0.1em 0.3em;
+  border-radius: 4px;
+}
+pre { background: var(--code-bg); padding: 14px 16px; overflow-x: auto; border-radius: 6px; }
+pre code { background: none; padding: 0; }
+
+figure { margin: 2em 0; }
+figure img, figure video, figure svg { display: block; width: 100%; height: auto; border-radius: 4px; }
+figcaption { color: var(--muted); font-size: 15px; font-style: italic; margin-top: 8px; text-align: center; }
+
+table { border-collapse: collapse; width: 100%; font-size: 15px; margin: 1.5em 0; display: block; overflow-x: auto; }
+th, td { padding: 6px 10px; border-bottom: 1px solid var(--rule); text-align: left; }
+th { font-weight: 600; }
+td:not(:first-child), th:not(:first-child) { text-align: right; }
+
+hr { border: 0; border-top: 1px solid var(--rule); margin: 2.5em 0; }
+
+ul.posts { list-style: none; padding: 0; }
+ul.posts li { display: flex; gap: 20px; padding: 6px 0; }
+ul.posts time { color: var(--muted); flex: 0 0 100px; font-variant-numeric: tabular-nums; }
+
+/* Inline SVG diagrams */
+.diagram { font-family: inherit; }
+.diagram .ink { fill: var(--fg); }
+.diagram .quiet { fill: var(--muted); }
+.diagram .box { fill: none; stroke: var(--muted); stroke-width: 1.25; }
+.diagram .hl { fill: var(--accent-tint); stroke: var(--accent); stroke-width: 2; }
+.diagram .band { fill: var(--code-bg); stroke: var(--muted); stroke-width: 1.25; }
+.diagram .wire { fill: none; stroke: var(--muted); stroke-width: 1.25; }
+.diagram .arrowhead { fill: var(--muted); }
