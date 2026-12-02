@@ -10,7 +10,7 @@
   color-scheme: light dark;
 }
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme="light"]) {
     --bg: #161616;
     --fg: #e4e4e4;
     --muted: #9a9a9a;
@@ -19,8 +19,21 @@
     --code-bg: #222;
     --accent: #7fbf87;
     --accent-tint: #7fbf8726;
+    color-scheme: dark;
   }
 }
+:root[data-theme="dark"] {
+  --bg: #161616;
+  --fg: #e4e4e4;
+  --muted: #9a9a9a;
+  --rule: #2e2e2e;
+  --link: #78aeed;
+  --code-bg: #222;
+  --accent: #7fbf87;
+  --accent-tint: #7fbf8726;
+  color-scheme: dark;
+}
+:root[data-theme="light"] { color-scheme: light; }
 
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
@@ -40,7 +53,8 @@ header {
   padding: 28px 0 40px;
 }
 header .name { font-weight: 600; color: var(--fg); text-decoration: none; }
-header nav a { color: var(--muted); text-decoration: none; margin-left: 16px; font-size: 15px; }
+header nav { display: flex; align-items: center; gap: 16px; }
+header nav a { color: var(--muted); text-decoration: none; font-size: 15px; }
 
 a { color: var(--link); text-decoration: none; }
 a:hover { text-decoration: underline; }
@@ -83,3 +97,40 @@ ul.posts time { color: var(--muted); flex: 0 0 100px; font-variant-numeric: tabu
 .diagram .band { fill: var(--code-bg); stroke: var(--muted); stroke-width: 1.25; }
 .diagram .wire { fill: none; stroke: var(--muted); stroke-width: 1.25; }
 .diagram .arrowhead { fill: var(--muted); }
+
+/* Theme toggle */
+.theme-toggle {
+  background: none; border: 0; padding: 4px; margin: 0; cursor: pointer;
+  color: var(--muted); display: inline-flex; align-self: center;
+}
+.theme-toggle:hover { color: var(--fg); }
+.theme-toggle svg { width: 18px; height: 18px; }
+.theme-toggle .sun { display: none; }
+:root[data-theme="dark"] .theme-toggle .sun { display: block; }
+:root[data-theme="dark"] .theme-toggle .moon { display: none; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .theme-toggle .sun { display: block; }
+  :root:not([data-theme="light"]) .theme-toggle .moon { display: none; }
+}
+
+/* Click-to-play animations */
+.clip { position: relative; }
+.clip video { cursor: pointer; }
+.clip .play {
+  position: absolute; inset: 0; margin: auto;
+  width: 56px; height: 56px; border-radius: 50%; border: 0; cursor: pointer;
+  background: rgb(0 0 0 / 0.55); transition: background 0.15s, opacity 0.15s;
+}
+.clip .play::after {
+  content: ""; position: absolute; top: 50%; left: 54%; transform: translate(-50%, -50%);
+  border-style: solid; border-width: 10px 0 10px 16px;
+  border-color: transparent transparent transparent #fff;
+}
+.clip .play:hover { background: rgb(0 0 0 / 0.75); }
+.clip.playing .play { opacity: 0; pointer-events: none; }
+
+/* Media drawn on white: dim slightly so it doesn't glare on a dark page */
+:root[data-theme="dark"] figure img, :root[data-theme="dark"] figure video { filter: brightness(0.86); }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) figure img, :root:not([data-theme="light"]) figure video { filter: brightness(0.86); }
+}

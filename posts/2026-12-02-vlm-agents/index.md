@@ -1,6 +1,7 @@
 ---
 title: How Vision-Language Models Learn to Act
 date: 2026-12-02
+image: og.png
 description: How a language model learns to read screenshots and operate a computer through tool calls.
 ---
 ## A diamond by morning
@@ -8,7 +9,7 @@ description: How a language model learns to read screenshots and operate a compu
 On 6 September 2026, three days after OpenAI released GPT-6 Astra, [Wuyang Zhou posted](https://x.com/wuyang_zhou/status/2096548032128942370) that he had asked the model to mine a diamond in Minecraft using computer use, and then went to sleep. In the morning the diamond was in the agent's inventory. The post has since passed 4 million views.
 
 <figure>
-<video src="minecraft.mp4" autoplay loop muted playsinline aria-label="GPT-6 Astra opens its Minecraft inventory and finds the diamond"></video>
+<video src="minecraft.mp4" poster="minecraft.jpg" controls muted playsinline preload="none" aria-label="GPT-6 Astra opens its Minecraft inventory and finds the diamond"></video>
 <figcaption>The last seconds of the run: the agent opens its inventory and the diamond is there. Video: <a href="https://x.com/wuyang_zhou/status/2096548032128942370">Wuyang Zhou</a>.</figcaption>
 </figure>
 
@@ -111,19 +112,19 @@ A modern VLM is a language model with an eye attached. The text path stays as it
 K3's encoder, MoonViT-V2, is a 27-layer vision transformer with about 0.4 billion parameters. It cuts the image into patches and turns each patch into an embedding that also records its position.
 
 <figure>
-<video src="patches.mp4" autoplay loop muted playsinline aria-label="Animation: the image is cut into patches, laid out in a row, and each patch becomes an embedding with its position"></video>
+<video src="patches.mp4" poster="patches.jpg" controls muted playsinline preload="none" aria-label="Animation: the image is cut into patches, laid out in a row, and each patch becomes an embedding with its position"></video>
 </figure>
 
 Each layer then lets every patch gather information from all the others. Most VLMs start from a separately pretrained image encoder; K3 trains its own from scratch, together with the LLM.
 
 <figure>
-<video src="attention.mp4" autoplay loop muted playsinline aria-label="Animation: in each transformer layer every patch gathers information from all the others; the result folds back into a grid of features"></video>
+<video src="attention.mp4" poster="attention.jpg" controls muted playsinline preload="none" aria-label="Animation: in each transformer layer every patch gathers information from all the others; the result folds back into a grid of features"></video>
 </figure>
 
 A pixel-shuffle step then folds every 2×2 block of features into one wider vector. Nothing is thrown away, but the image costs four times fewer tokens.
 
 <figure>
-<video src="pixel-shuffle.mp4" autoplay loop muted playsinline aria-label="Animation: a 4×4×d grid of features is folded into 2×2×4d, then flattened into a sequence of four tokens"></video>
+<video src="pixel-shuffle.mp4" poster="pixel-shuffle.jpg" controls muted playsinline preload="none" aria-label="Animation: a 4×4×d grid of features is folded into 2×2×4d, then flattened into a sequence of four tokens"></video>
 </figure>
 
 Finally, a lightweight MLP projects each vector into the LLM's embedding space.
@@ -149,7 +150,7 @@ Kimi K3 learns in three stages: pretraining, supervised fine-tuning (SFT) and re
 **Reinforcement learning (RL).** Now there is nothing to copy. The model tries the same task several times, and a program checks which attempts actually succeeded. The better attempts get reinforced ([GRPO](https://arxiv.org/abs/2402.03300) works this way). Only the final result is rewarded, never a single click or screenshot, so the model has to work out for itself when looking at the screen is worth it.
 
 <figure>
-<video src="rl.mp4" autoplay loop muted playsinline aria-label="Animation: the model samples several attempts that mix inspecting the screen and acting, a verifier scores the outcomes, the rewards are compared and the policy is updated"></video>
+<video src="rl.mp4" poster="rl.jpg" controls muted playsinline preload="none" aria-label="Animation: the model samples several attempts that mix inspecting the screen and acting, a verifier scores the outcomes, the rewards are compared and the policy is updated"></video>
 <figcaption>Only the outcome is scored. After each update, useful screen checks show up more often.</figcaption>
 </figure>
 
